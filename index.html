@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dartlemura — An Artist</title>
     
-    <meta name="description" content="Dartlemura - An Artist who performs coding, designing and more..">
+    <meta name="description" content="Dartlemura - An Artist who builds.>
     <meta name="theme-color" content="#050505">
     <meta name="p:domain_verify" content="839ea9b3138b8b297ab21f93e346fa1a"/>
     <meta name="google-site-verification" content="_ew0gWfx4OtBFqFgBopEN83OOOe_q7V4Rhebm3-NDoU" />
@@ -146,6 +146,12 @@
             body { cursor: auto; }
         }
 
+        @media (max-width: 450px) {
+            #hero-title {
+                font-size: min(10vw, 3rem);
+                text-align: center;
+            }
+        }
 
         .text-outline { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.1); }
         .text-outline-acid { color: transparent; -webkit-text-stroke: 1px var(--acid); }
@@ -184,6 +190,213 @@
             color: var(--acid); pointer-events: none; opacity: 0; transition: opacity 0.3s;
             text-transform: uppercase; white-space: nowrap; z-index: 20;
         }
+
+        #footer {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 3.25rem clamp(1.5rem, 8.5vw, 8rem) 1.25rem;
+            background-color: var(--base);
+        }
+
+        #site-nav { transition: opacity 0.3s, visibility 0.3s; }
+        body.footer-visible #site-nav { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .footer-layout {
+            position: relative;
+            z-index: 10;
+            width: min(100%, 1200px);
+            margin-inline: auto;
+            min-height: calc(100vh - 4.5rem);
+            min-height: calc(100svh - 4.5rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .footer-intro { display: flex; flex-direction: column; align-items: center; }
+        .footer-mode {
+            margin-bottom: 1.5rem;
+            padding: 0.15rem 0.45rem;
+            border: 1px solid rgba(204,255,0,0.28);
+            color: var(--acid);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .footer-heading {
+            margin: 0;
+            font-size: clamp(3rem, 9.5vw, 6rem);
+            line-height: 0.86;
+            letter-spacing: -0.05em;
+        }
+
+        .footer-heading-dot { color: var(--acid); }
+        .footer-tagline {
+            margin: 1.3rem 0 0;
+            color: rgba(255,255,255,0.45);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .dust-field {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            height: clamp(190px, 32vh, 420px);
+            margin: 1.4rem 0 2.56rem;
+        }
+
+        .dust-field-word {
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(204,255,0,0.12);
+            font: 700 clamp(180px, 35vh, 420px)/0.8 'Clash Display', sans-serif;
+            letter-spacing: -0.08em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dust-field:hover #particle-canvas { transform: scale(1.035); }
+        #particle-canvas:focus-visible { outline: none; }
+        .dust-field:focus-within .dust-corner::before { border-color: rgba(204,255,0,0.65); }
+        .dust-label {
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            color: rgba(255,255,255,0.48);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .dust-label strong { color: var(--acid); font-weight: 500; }
+        .dust-label-top { top: 0.65rem; }
+        .dust-label-bottom { bottom: 0.65rem; }
+        .dust-label-bottom span:last-child { color: rgba(255,255,255,0.55); }
+        .dust-corner { position: absolute; inset: 0; pointer-events: none; }
+        .dust-instruction {
+            position: absolute;
+            right: 0;
+            bottom: -1.15rem;
+            left: 0;
+            color: rgba(255,255,255,0.42);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.16em;
+            text-align: center;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .footer-socials {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            width: 100%;
+            padding: 0.8rem 0 1.6rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+
+        .footer-socials::after {
+            content: '♡';
+            position: absolute;
+            top: -1.35rem;
+            right: 0;
+            color: rgba(255,255,255,0.52);
+            font: 12px 'JetBrains Mono', monospace;
+            transition: color 0.3s;
+        }
+
+        body.heart-formation .footer-socials::after { content: '♥'; color: var(--acid); }
+
+        .footer-social {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding: 0 0.45rem;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .footer-social-meta, .footer-social-caption {
+            color: rgba(255,255,255,0.42);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .footer-social-name {
+            font: 600 clamp(1rem, 2.7vw, 1.55rem)/1 'Clash Display', sans-serif;
+            letter-spacing: -0.04em;
+            transition: color 0.25s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .footer-social-name span { display: inline-block; font-size: 0.72em; }
+        .footer-social:hover .footer-social-name { color: var(--acid); transform: translateX(3px); }
+        .footer-social:focus-visible { outline: 1px solid var(--acid); outline-offset: 5px; }
+        .footer-bottom {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100vw;
+            margin-top: 1.375rem;
+            padding: 1rem 1.25rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4);
+            font: 500 7px 'JetBrains Mono', monospace;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .footer-bottom a { color: var(--white); text-decoration: none; }
+        .footer-bottom a:hover { color: var(--acid); }
+
+        @media (min-width: 1200px) {
+            .footer-layout { justify-content: space-between; }
+        }
+
+        @media (max-width: 600px) {
+            #footer { padding: 3rem 1.25rem 1rem; }
+            .footer-layout { min-height: calc(100svh - 4rem); }
+            .footer-heading { font-size: clamp(3rem, 13vw, 4.75rem); }
+            .footer-tagline { font-size: 6px; letter-spacing: 0.12em; }
+            .dust-field { height: 175px; margin: 1.2rem 0 1.5rem; }
+            .dust-field-word { font-size: 26vw; }
+            .dust-label { font-size: 6px; letter-spacing: 0.1em; }
+            .dust-instruction { font-size: 6px; letter-spacing: 0.1em; }
+            .footer-socials { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.15rem; }
+            .footer-social { padding: 0 0.25rem; }
+            .footer-social-name { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+            .footer-bottom { flex-wrap: wrap; font-size: 6px; }
+            .footer-bottom span:nth-child(2) { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #particle-canvas, .footer-social-name { transition: none; }
+        }
     </style>
 </head>
 <body class="tech-grid">
@@ -208,7 +421,7 @@
 
 
     <!-- Desktop Nav -->
-    <nav class="fixed top-0 left-0 w-full p-6 md:p-8 flex justify-between items-start z-50 mix-blend-difference pointer-events-none">
+    <nav id="site-nav" class="fixed top-0 left-0 w-full p-6 md:p-8 flex justify-between items-start z-50 mix-blend-difference pointer-events-none">
         <div class="flex flex-col gap-1 pointer-events-auto group cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
             <span class="font-bold text-xl tracking-tight text-white group-hover:text-acid transition-colors">DARTLEMURA</span>
         </div>
@@ -229,6 +442,7 @@
 
     <!-- Mobile Fullscreen Nav -->
     <div id="mobile-menu" class="fixed inset-0 bg-base z-[55] flex flex-col justify-center items-center clip-reveal pointer-events-none">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 font-mono text-xs uppercase tracking-widest text-white hover:text-acid transition-colors pointer-events-auto" aria-label="Close navigation menu">close</button>
         <ul class="flex flex-col gap-8 text-center">
             <li class="overflow-hidden"><a href="#projects" class="mobile-link block font-sans font-bold text-5xl uppercase tracking-tighter translate-y-full">Work</a></li>
             <li class="overflow-hidden"><a href="#art" class="mobile-link block font-sans font-bold text-5xl uppercase tracking-tighter translate-y-full">Art</a></li>
@@ -588,94 +802,158 @@
             </div>
         </section>
 
+        <section id="about" class="relative py-32 px-6 md:px-20 border-t border-white/10 overflow-hidden">
+            <div class="max-w-7xl mx-auto">
 
-        <section id="about" class="py-32 px-6 md:px-20 border-t border-white/10">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24">
-                
-                <div class="md:w-1/2">
-                    <h2 class="font-sans font-bold text-5xl md:text-7xl uppercase tracking-tighter mb-8 leading-[0.9]">Who is<br>Dartlemura?</h2>
-                    <p class="font-mono text-sm text-gray-300 leading-relaxed max-w-md uppercase tracking-widest border-l border-acid pl-4">
-                        An Artist who performs coding, designing and more..
-                    </p>
+                <!-- Section Header -->
+                <div class="flex justify-between items-center mb-20 font-mono text-[10px] uppercase tracking-[0.25em] text-gray-500">
+                    <span>01 / The Individual</span>
+                    <span>Behind the Interface ↘</span>
                 </div>
 
-                <div class="md:w-1/2 grid grid-cols-2 gap-x-8 gap-y-12 font-mono text-xs uppercase tracking-widest">
-                    <div class="border-t border-white/10 pt-4">
-                        <h4 class="text-gray-600 mb-3">Info</h4>
-                        <ul class="text-white space-y-2">
-                            <li>C.M.Darshan</li>
-                            <li>14 y/o</li>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-12">
+
+                    <!-- Introduction -->
+                    <div class="md:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h2 class="font-sans font-bold text-6xl md:text-8xl uppercase tracking-[-0.075em] leading-[0.82] mb-10">
+                                Who is<br>
+                                <span class="text-gray-500">Dartle</span><br>
+                                Mura<span class="text-acid">?</span>
+                            </h2>
+
+                            <p class="font-mono text-sm md:text-base text-gray-300 leading-relaxed uppercase tracking-wider border-l-2 border-acid pl-5 max-w-sm">
+                                An artist who builds.
+                            </p>
+                        </div>
+
+                        <div class="hidden md:block mt-20">
+                            <p class="font-sans text-2xl text-white mt-3 tracking-tight">
+                                Art <span class="text-acid">×</span> Technology
+                            </p>
+                        </div>
                     </div>
-                    <div class="border-t border-white/10 pt-4">
-                        <h4 class="text-gray-600 mb-3">Profession</h4>
-                        <p class="text-white">Student</p>
-                    </div>
-                    <div class="border-t border-white/10 pt-4">
-                        <h4 class="text-gray-600 mb-3">Interests</h4>
-                        <ul class="text-white space-y-2">
-                            <li>Creative Tech</li>
-                            <li>Interface Design</li>
-                            <li>Manga Art</li>
-                        </ul>
-                    </div>
-                    <div class="border-t border-white/10 pt-4">
-                        <h4 class="text-gray-600 mb-3">Learning</h4>
-                        <ul class="text-white space-y-2">
-                            <li>Artist,</li>
-                            <li>Vibe Coder,</li>
-                            <li>HTML/CSS/JS,</li>
-                            <li>Python,</li>
-                            <li>React, TypeScript</li>
-                        </ul>
-                    </div>
-                    <div class="border-t border-white/10 pt-4">
-                        <h4 class="text-gray-600 mb-3">Contact</h4>
-                        <ul class="text-white space-y-2">
-                            <li>+91 82814412144 <li class="text-gray-600 mb-3">[India]</li></li>
-                            <li></li>
-                        </ul>
+
+                    <!-- Information Grid -->
+                    <div class="md:col-span-7 grid grid-cols-2 gap-x-8 gap-y-14 font-mono text-xs uppercase tracking-widest">
+
+                        <!-- Identity -->
+                        <div class="border-t border-white/15 pt-5">
+                            <span class="text-gray-600 block mb-5">01 — Identity</span>
+                            <p class="text-white text-sm tracking-wide">C. M. Darshan</p>
+                            <p class="text-gray-500 mt-2">India</p>
+                        </div>
+
+                        <!-- Current Status -->
+                        <div class="border-t border-white/15 pt-5">
+                            <span class="text-gray-600 block mb-5">02 — Currently</span>
+                            <p class="text-white text-sm">Student</p>
+                        </div>
+
+                        <!-- Interests -->
+                        <div class="border-t border-white/15 pt-5">
+                            <span class="text-gray-600 block mb-5">03 — Fascinated By</span>
+                            <ul class="text-white space-y-3">
+                                <li class="hover:text-acid transition-colors">Creative Technology ↗</li>
+                                <li class="hover:text-acid transition-colors">Interface Design ↗</li>
+                                <li class="hover:text-acid transition-colors">Manga Art ↗</li>
+                                <li class="hover:text-acid transition-colors">Digital Experiences ↗</li>
+                            </ul>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="border-t border-white/15 pt-5">
+                            <span class="text-gray-600 block mb-5">04 — Exploring</span>
+                            <ul class="text-white space-y-3">
+                                <li>Creative Coding</li>
+                                <li>HTML / CSS / JavaScript</li>
+                                <li>Python</li>
+                                <li>React / TypeScript</li>
+                                <li>Digital Art</li>
+                            </ul>
+                        </div>
+
+                        <!-- Philosophy -->
+                        <div class="col-span-2 border-t border-white/15 pt-5 mt-2">
+                            <p class="font-sans text-2xl md:text-4xl text-white uppercase tracking-tight leading-tight max-w-xl">
+                                Think beyond the ordinary.
+                                <span class="text-gray-600">Create without limits.</span>
+                            </p>
+                        </div>
+
                     </div>
                 </div>
+
+                <!-- Bottom Line -->
+                <div class="mt-24 pt-6 border-t border-white/10 flex justify-between items-center font-mono text-[10px] uppercase tracking-widest text-gray-600">
+                    <span>DARTLEMURA — Personal Archive</span>
+                    <span>End of Introduction ↗</span>
+                </div>
+
             </div>
         </section>
 
-
-        <footer id="footer" class="py-20 px-6 md:px-20 border-t border-white/10 flex flex-col items-center justify-center min-h-[80vh] relative overflow-hidden">
-            
-            <!-- Giant Background Typography -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-[0.02] pointer-events-none overflow-hidden" aria-hidden="true">
-                <span id="footer-giant-text" class="font-sans font-bold text-[25vw] whitespace-nowrap tracking-tighter text-outline-acid">DARTLEMURA</span>
-            </div>
-
-            <div class="relative z-10 text-center flex flex-col items-center w-full">
-                <div class="font-mono text-[9px] text-acid uppercase tracking-widest mb-8 border border-acid/20 px-3 py-1 rounded-sm">
-                    Creative Mode: Active
+        <footer id="footer" class="relative overflow-hidden">
+            <div class="footer-layout">
+                <div class="footer-intro">
+                    <div class="footer-mode">● Mode: Always Active</div>
+                    <h2 class="footer-heading font-sans font-bold uppercase hover-target" data-cursor="BUILD">
+                        Keep<br>Learning<span class="footer-heading-dot">.</span>
+                    </h2>
+                    <p class="footer-tagline">The work never ships finished. Neither do I.</p>
                 </div>
 
-                <h2 class="font-sans font-bold text-huge leading-none tracking-tighter uppercase mb-16 hover-target" data-cursor="BUILD">
-                    Keep<br>Learning.
-                </h2>
-
-                <div class="flex gap-8 font-mono text-xs uppercase tracking-widest">
-                    <a href="https://github.com/dartlemura" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors hover-target" data-cursor="GO">GitHub</a>
-                    <a href="https://www.instagram.com/dartlemura" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors hover-target" data-cursor="GO">Instagram</a>
-                    <a href="https://www.youtube.com/@dartlemura" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors hover-target" data-cursor="GO">Youtube</a>
-                    <a href="mailto:dartlemura@gmail.com" class="text-gray-400 hover:text-white transition-colors hover-target" data-cursor="GO">Email</a>
+                <div class="dust-field" id="dust-field">
+                    <span class="dust-field-word" aria-hidden="true">DARTLEMURA</span>
+                    <canvas
+                        id="particle-canvas"
+                        role="button"
+                        tabindex="0"
+                        aria-pressed="false"
+                        aria-label="Particle formation FOLLOW. Activate to form code."
+                    ></canvas>
+                    <div class="dust-label dust-label-top" aria-hidden="true">
+                        <span><strong id="particle-signal-label">[ SIGNAL 01 / 03 ]</strong></span>
+                        <span id="particle-mode-label">Forming — FOLLOW</span>
+                    </div>
+                    <div class="dust-label dust-label-bottom" aria-hidden="true">
+                        <span>X — / Y —</span>
+                        <span>1,726 PTS</span>
+                    </div>
+                    <span class="crop-container crop-tl dust-corner" aria-hidden="true"></span>
+                    <span class="crop-container crop-tr dust-corner" aria-hidden="true"></span>
+                    <span class="crop-container crop-bl dust-corner" aria-hidden="true"></span>
+                    <span class="crop-container crop-br dust-corner" aria-hidden="true"></span>
                 </div>
-            </div>
 
-            <div class="absolute bottom-6 left-6 font-mono text-[10px] text-gray-600 uppercase tracking-widest">
-                © Dartlemura 2026
-            </div>
-            <div class="absolute bottom-6 right-6 font-mono text-[10px] text-gray-600 uppercase tracking-widest hidden md:block">
-                Help / Feedback
+                <nav class="footer-socials" aria-label="Social links">
+                    <a href="https://github.com/dartlemura" target="_blank" rel="noopener noreferrer" class="footer-social hover-target" data-cursor="GO">
+                        <span class="footer-social-name">GITHUB <span>↗</span></span>
+                    </a>
+                    <a href="https://www.instagram.com/dartlemura" target="_blank" rel="noopener noreferrer" class="footer-social hover-target" data-cursor="GO">
+                        <span class="footer-social-name">INSTAGRAM <span>↗</span></span>
+                    </a>
+                    <a href="https://www.youtube.com/@dartlemura" target="_blank" rel="noopener noreferrer" class="footer-social hover-target" data-cursor="GO">
+                        <span class="footer-social-name">YOUTUBE <span>↗</span></span>
+                    </a>
+                    <a href="mailto:dartlemura@gmail.com" class="footer-social hover-target" data-cursor="GO">
+                        <span class="footer-social-name">EMAIL <span>↗</span></span>
+                    </a>
+                </nav>
+                <div class="footer-bottom">
+                    <span>© Dartlemura <span id="copyright-year"></span></span>
+                    <span><a href="mailto:dartlemura@gmail.com">Feedback ↗</a> &nbsp;·&nbsp; <a href="#hero">Back to top ↑</a></span>
+                </div>
+                <script>
+                    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+                </script>
             </div>
         </footer>
     </main>
 
 
     <!-- Project Fullscreen Overlay -->
-    <div id="project-overlay" class="fullscreen-overlay hidden">
+    <div id="project-overlay" class="fullscreen-overlay hidden" data-lenis-prevent>
         
         <!-- Header / Nav -->
         <div class="sticky top-0 w-full p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference">
@@ -698,12 +976,12 @@
                     </div>
                     <div>
                         <span class="text-gray-600 block mb-2">Link</span>
-                        <a href="#" class="text-acid underline hover:no-underline" id="overlay-link">View Project</a>
+                        <a href="#" class="text-acid" id="overlay-link">Explore Project ↗</a>
                     </div>
                 </div>
                 
                 <div class="md:col-span-8">
-                    <p class="font-mono text-sm md:text-base text-gray-300 leading-relaxed uppercase tracking-wide mb-16" id="overlay-desc">
+                    <p class="font-mono text-sm md:text-[1rem] text-gray-300 leading-relaxed uppercase tracking-wide mb-16" id="overlay-desc">
                         Project description goes here.
                     </p>
                     
@@ -728,10 +1006,10 @@
         const projectData = {
             memakho: {
                 title: "Memakho",
-                category: "PRIVATE MEMORY / CREATIVE TECHNOLOGY",
+                category: "NATIVE APP",
                 status: "Live",
-                link: "https://dartlemura.github.io/memaho",
-                desc: "Memakho is a private personal-memory app designed around tiny moments of everyday life. Core idea: 'Give me one second from our day.' A focus on atmospheric interface design and intimate technology.",
+                link: "https://dartlemura.github.io/memakho-home/",
+                desc: "Memakho is a privacy-first, local-first personal memory app built around a simple idea: the little moments deserve to be remembered. From photographs and videos to voice recordings, it gives users a quiet, personal space to capture everyday experiences and revisit them through time. Designed with an atmospheric interface, on-device storage, and no mandatory accounts or cloud dependency, Memakho brings technology closer to the human experience of remembering.",                
                 media: [
                     "https://placehold.co/1200x800/121212/CCFF00?text=INTERFACE+DETAIL+01",
                     "https://placehold.co/1200x800/121212/CCFF00?text=TYPOGRAPHY+SYSTEM"
@@ -741,7 +1019,7 @@
                 title: "Lemura",
                 category: "FOCUS / STUDY TECHNOLOGY",
                 status: "Live",
-                link: "[YOUR LINK HERE]",
+                link: "https://lemura.vercel.app",
                 desc: "Lemura is a focused study productivity experience built around focus sessions, streaks, progress, XP, and reducing distraction. Designed for deep work and academic endurance.",
                 media: [
                     "https://placehold.co/1200x800/121212/F4F4F0?text=FOCUS+TIMER+VIEW",
@@ -755,6 +1033,208 @@
             // Check for reduced motion preference
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const isMobile = window.innerWidth <= 768;
+
+            const footer = document.getElementById('footer');
+            const updateFooterNavigation = () => {
+                const bounds = footer.getBoundingClientRect();
+                const footerIsVisible = bounds.top < window.innerHeight * 0.75 && bounds.bottom > window.innerHeight * 0.25;
+                document.body.classList.toggle('footer-visible', footerIsVisible);
+            };
+            window.addEventListener('scroll', updateFooterNavigation, { passive: true });
+            window.addEventListener('resize', updateFooterNavigation);
+            updateFooterNavigation();
+
+            const particleCanvas = document.getElementById('particle-canvas');
+            const particleContext = particleCanvas.getContext('2d');
+            const particleModeLabel = document.getElementById('particle-mode-label');
+            const particleSignalLabel = document.getElementById('particle-signal-label');
+
+            if (particleContext) {
+                let canvasWidth = 0;
+                let canvasHeight = 0;
+                let particles = [];
+                let pointer = { x: 0, y: 0, active: false };
+                let isParticleVisible = false;
+                let particleAnimationFrame = 0;
+                let formation = 'FOLLOW';
+                const formations = ['FOLLOW', '</>', '🤍'];
+                const particleCount = 1726;
+
+                const getFormationPoints = (label) => {
+                    const mask = document.createElement('canvas');
+                    const maskContext = mask.getContext('2d', { willReadFrequently: true });
+                    mask.width = canvasWidth;
+                    mask.height = canvasHeight;
+
+                    const fontSize = label === '🤍' ? 150 : Math.min(190, Math.max(72, canvasWidth * 0.23));
+                    maskContext.font = `700 ${fontSize}px "Clash Display", sans-serif`;
+                    maskContext.textAlign = 'center';
+                    maskContext.textBaseline = 'middle';
+                    const measuredWidth = maskContext.measureText(label).width;
+                    const scale = Math.min(1, (canvasWidth - 64) / measuredWidth);
+                    maskContext.save();
+                    maskContext.translate(canvasWidth / 2, canvasHeight / 2);
+                    maskContext.scale(scale, 1);
+                    maskContext.fillStyle = '#fff';
+                    maskContext.fillText(label, 0, 0);
+                    maskContext.restore();
+
+                    const pixels = maskContext.getImageData(0, 0, canvasWidth, canvasHeight).data;
+                    const points = [];
+                    for (let y = 0; y < canvasHeight; y += 5) {
+                        for (let x = 0; x < canvasWidth; x += 5) {
+                            if (pixels[(y * canvasWidth + x) * 4 + 3] > 100 && Math.random() > 0.1) {
+                                points.push({
+                                    x: x + (Math.random() - 0.5) * 5,
+                                    y: y + (Math.random() - 0.5) * 5
+                                });
+                            }
+                        }
+                    }
+
+                    return Array.from({ length: particleCount }, (_, index) => {
+                        const stride = points.length / particleCount;
+                        const pointIndex = Math.min(points.length - 1, Math.floor(index * stride + Math.random() * Math.max(1, stride)));
+                        return points[pointIndex] || { x: canvasWidth / 2, y: canvasHeight / 2 };
+                    });
+                };
+
+                const resizeParticleCanvas = () => {
+                    const bounds = particleCanvas.getBoundingClientRect();
+                    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                    canvasWidth = Math.max(1, Math.round(bounds.width));
+                    canvasHeight = Math.max(1, Math.round(bounds.height));
+                    particleCanvas.width = Math.round(canvasWidth * pixelRatio);
+                    particleCanvas.height = Math.round(canvasHeight * pixelRatio);
+                    particleContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+                    const points = getFormationPoints(formation);
+                    particles = points.map((point, index) => ({
+                        x: canvasWidth / 2 + (Math.random() - 0.5) * canvasWidth,
+                        y: canvasHeight / 2 + (Math.random() - 0.5) * canvasHeight,
+                        vx: 0,
+                        vy: 0,
+                        targetX: point.x,
+                        targetY: point.y,
+                        alpha: 0.2 + Math.random() * 0.7,
+                        radius: 0.45 + Math.random() * 1.3
+                    }));
+
+                    if (prefersReducedMotion) drawParticles(true);
+                };
+
+                const drawParticles = (snapToTargets) => {
+                    particleContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                    particles.forEach((particle) => {
+                        let pointerDistance = Infinity;
+                        if (snapToTargets) {
+                            particle.x = particle.targetX;
+                            particle.y = particle.targetY;
+                        } else {
+                            particle.vx += (particle.targetX - particle.x) * 0.018;
+                            particle.vy += (particle.targetY - particle.y) * 0.018;
+
+                            if (pointer.active) {
+                                const dx = particle.x - pointer.x;
+                                const dy = particle.y - pointer.y;
+                                const distance = Math.sqrt(dx * dx + dy * dy);
+                                pointerDistance = distance;
+                                if (distance < 82 && distance > 0) {
+                                    const force = (82 - distance) / 82;
+                                    particle.vx += (dx / distance) * force * 1.8;
+                                    particle.vy += (dy / distance) * force * 1.8;
+                                }
+                            }
+
+                            particle.x += particle.vx;
+                            particle.y += particle.vy;
+                            particle.vx *= 0.84;
+                            particle.vy *= 0.84;
+                        }
+
+                        particleContext.globalAlpha = particle.alpha * (pointerDistance < 52 ? 0.8 + (52 - pointerDistance) / 260 : 1);
+                        particleContext.fillStyle = pointerDistance < 52 ? '#CCFF00' : '#F4F4F0';
+                        particleContext.beginPath();
+                        particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                        particleContext.fill();
+                    });
+                    particleContext.globalAlpha = 1;
+                };
+
+                const toggleFormation = () => {
+                    formation = formations[(formations.indexOf(formation) + 1) % formations.length];
+                    const points = getFormationPoints(formation);
+                    particles.forEach((particle, index) => {
+                        particle.targetX = points[index].x;
+                        particle.targetY = points[index].y;
+                        const angle = Math.random() * Math.PI * 2;
+                        const force = 3 + Math.random() * 8;
+                        particle.vx += Math.cos(angle) * force;
+                        particle.vy += Math.sin(angle) * force;
+                    });
+                    particleModeLabel.textContent = `Forming — ${formation}`;
+                    particleSignalLabel.textContent = `[ SIGNAL ${String(formations.indexOf(formation) + 1).padStart(2, '0')} / 03 ]`;
+                    particleCanvas.setAttribute('aria-pressed', String(formation !== 'FOLLOW'));
+                    const nextAction = formation === 'FOLLOW' ? 'form code' : formation === '</>' ? 'form a heart' : 'return to FOLLOW';
+                    particleCanvas.setAttribute('aria-label', `Particle formation ${formation}. Activate to ${nextAction}.`);
+                    document.body.classList.toggle('heart-formation', formation === '🤍');
+                    if (prefersReducedMotion) drawParticles(true);
+                };
+
+                const animateParticles = () => {
+                    particleAnimationFrame = 0;
+                    if (prefersReducedMotion || !isParticleVisible || document.hidden) return;
+                    drawParticles(false);
+                    particleAnimationFrame = requestAnimationFrame(animateParticles);
+                };
+
+                const updateParticleAnimation = () => {
+                    if (!prefersReducedMotion && isParticleVisible && !document.hidden && !particleAnimationFrame) {
+                        particleAnimationFrame = requestAnimationFrame(animateParticles);
+                    } else if ((prefersReducedMotion || !isParticleVisible || document.hidden) && particleAnimationFrame) {
+                        cancelAnimationFrame(particleAnimationFrame);
+                        particleAnimationFrame = 0;
+                    }
+                };
+
+                particleCanvas.addEventListener('click', toggleFormation);
+                particleCanvas.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleFormation();
+                    }
+                });
+
+                particleCanvas.addEventListener('pointermove', (event) => {
+                    const bounds = particleCanvas.getBoundingClientRect();
+                    pointer.x = (event.clientX - bounds.left) * canvasWidth / bounds.width;
+                    pointer.y = (event.clientY - bounds.top) * canvasHeight / bounds.height;
+                    pointer.active = true;
+                });
+                particleCanvas.addEventListener('pointerleave', () => { pointer.active = false; });
+                document.querySelectorAll('.footer-social').forEach((link, index, links) => {
+                    link.addEventListener('pointerenter', () => {
+                        pointer.x = canvasWidth * (index + 0.5) / links.length;
+                        pointer.y = canvasHeight / 2;
+                        pointer.active = true;
+                    });
+                    link.addEventListener('pointerleave', () => { pointer.active = false; });
+                });
+                window.addEventListener('resize', resizeParticleCanvas);
+                document.addEventListener('visibilitychange', updateParticleAnimation);
+                resizeParticleCanvas();
+
+                if ('IntersectionObserver' in window) {
+                    const particleObserver = new IntersectionObserver((entries) => {
+                        isParticleVisible = entries[0].isIntersecting;
+                        updateParticleAnimation();
+                    }, { rootMargin: '100px' });
+                    particleObserver.observe(particleCanvas);
+                } else {
+                    isParticleVisible = true;
+                    updateParticleAnimation();
+                }
+            }
 
             // 1. Core Loop: Lenis + GSAP (Single unified loop)
             const lenis = new Lenis({
@@ -988,17 +1468,6 @@
                 });
             }
 
-            // Footer Giant Text Parallax
-            if (!prefersReducedMotion && !isMobile) {
-                gsap.to("#footer-giant-text", {
-                    y: -100, ease: "none",
-                    scrollTrigger: {
-                        trigger: "#footer", start: "top bottom", end: "bottom bottom", scrub: true
-                    }
-                });
-            }
-
-            
             const labItems = document.querySelectorAll('.lab-item');
             labItems.forEach(item => {
                 const header = item.querySelector('.lab-header');
@@ -1017,6 +1486,7 @@
 
             const mobileToggle = document.getElementById('mobile-toggle');
             const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
             const mobileLinks = document.querySelectorAll('.mobile-link');
             let menuOpen = false;
 
@@ -1039,6 +1509,8 @@
                     gsap.to(mobileMenu, { clipPath: "inset(100% 0 0 0)", duration: 0.6, delay: 0.2, ease: "expo.inOut" });
                 }
             });
+
+            mobileMenuClose.addEventListener('click', () => mobileToggle.click());
 
             mobileLinks.forEach(link => {
                 link.addEventListener('click', () => {
@@ -1068,6 +1540,7 @@
                     const mediaContainer = document.getElementById('overlay-media');
                     mediaContainer.innerHTML = data.media.map(url => `<img src="${url}" class="w-full h-auto bg-graphite" alt="Project Media">`).join('');
 
+                    overlay.scrollTop = 0;
                     overlay.classList.remove('hidden');
                     lenis.stop(); // stop background scrolling
                     
